@@ -1,0 +1,511 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#04040a;--bg2:#08081a;--bg3:#0d0d22;--card:#0f0f1e;--card2:#141428;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#f4f0ff;--muted:#7b7a99;--faint:#3d3c5a;
+  --gold:#f0c060;--gold2:#e8a030;--goldFaint:rgba(240,192,96,0.08);
+  --violet:#8b5cf6;--violet2:#a78bfa;--violetFaint:rgba(139,92,246,0.1);
+  --cyan:#22d3ee;--cyanFaint:rgba(34,211,238,0.08);
+  --rose:#f43f5e;--roseFaint:rgba(244,63,94,0.08);
+  --green:#34d399;--greenFaint:rgba(52,211,153,0.08);
+}
+html{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+
+/* CURSOR */
+body{cursor:none;}
+#cursor{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s;mix-blend-mode:difference;}
+#cursor-ring{position:fixed;width:38px;height:38px;border-radius:50%;border:1px solid rgba(240,192,96,0.5);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .08s,top .08s,width .2s,height .2s;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(4,4,10,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:0 2.5rem;height:68px;display:flex;align-items:center;justify-content:space-between;}
+.logo-wrap{display:flex;align-items:baseline;gap:8px;}
+.logo{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;letter-spacing:2px;background:linear-gradient(120deg,var(--gold),var(--violet2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.logo-tag{font-size:0.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--muted);-webkit-text-fill-color:var(--muted);}
+.nav-links{display:flex;gap:2.5rem;}
+.nav-links a{font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;cursor:none;transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.search-wrap{position:relative;}
+.search-wrap input{background:rgba(255,255,255,0.05);border:1px solid var(--border2);border-radius:999px;padding:0.45rem 1rem 0.45rem 2.2rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.82rem;outline:none;width:180px;transition:all .3s;cursor:none;}
+.search-wrap input:focus{width:230px;border-color:var(--violet2);background:var(--violetFaint);}
+.search-wrap input::placeholder{color:var(--faint);}
+.search-ico{position:absolute;left:0.7rem;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);}
+.cart-pill{display:flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,var(--gold2),var(--gold));border:none;border-radius:999px;padding:0.5rem 1.3rem;color:#1a0a00;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.82rem;cursor:none;transition:all .25s;}
+.cart-pill:hover{transform:scale(1.04);}
+.cart-badge{background:#1a0a00;color:var(--gold);border-radius:999px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;}
+
+/* HERO */
+.hero{position:relative;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;overflow:hidden;}
+.hero-orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.25;animation:orbFloat 8s ease-in-out infinite;}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,var(--violet),transparent);top:-200px;left:-150px;animation-delay:0s;}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,var(--gold2),transparent);bottom:-100px;right:-150px;animation-delay:-3s;}
+.orb3{width:300px;height:300px;background:radial-gradient(circle,var(--cyan),transparent);top:40%;left:60%;animation-delay:-5s;}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.05);}}
+.hero-kicker{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(240,192,96,0.1);border:1px solid rgba(240,192,96,0.25);border-radius:999px;padding:0.35rem 1rem;font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem;animation:fadeUp .8s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,6.5rem);font-weight:900;line-height:0.95;letter-spacing:-1px;margin-bottom:1.5rem;animation:fadeUp .9s .1s ease both;}
+.hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--gold) 0%,var(--rose) 50%,var(--violet2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{max-width:520px;font-size:1.05rem;color:var(--muted);line-height:1.75;margin-bottom:2.5rem;animation:fadeUp .9s .2s ease both;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .3s ease both;}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));border:none;border-radius:999px;padding:0.85rem 2.5rem;color:#1a0a00;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.95rem;cursor:none;transition:all .3s;letter-spacing:.5px;}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(240,160,48,0.35);}
+.btn-ghost{background:transparent;border:1px solid var(--border2);border-radius:999px;padding:0.85rem 2.5rem;color:var(--text);font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.95rem;cursor:none;transition:all .3s;}
+.btn-ghost:hover{border-color:var(--violet2);color:var(--violet2);}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:var(--faint);font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;animation:fadeUp 1s .6s ease both;}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--faint),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+@keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(1);}50%{opacity:1;transform:scaleY(1.3);}}
+
+/* TRUST BAR */
+.trust{display:flex;gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);overflow-x:auto;}
+.trust::-webkit-scrollbar{display:none;}
+.trust-item{display:flex;align-items:center;gap:0.75rem;padding:1.1rem 2rem;border-right:1px solid var(--border);white-space:nowrap;flex-shrink:0;}
+.trust-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.trust-icon.gold{background:var(--goldFaint);}
+.trust-icon.violet{background:var(--violetFaint);}
+.trust-icon.cyan{background:var(--cyanFaint);}
+.trust-icon.green{background:var(--greenFaint);}
+.trust-text-main{font-size:0.82rem;font-weight:600;color:var(--text);}
+.trust-text-sub{font-size:0.72rem;color:var(--muted);}
+
+/* SECTION */
+.sec{padding:5rem 2.5rem;}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;gap:1rem;flex-wrap:wrap;}
+.sec-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;letter-spacing:-.5px;}
+.sec-sub{color:var(--muted);font-size:0.85rem;margin-top:0.3rem;}
+.sec-link{font-size:0.8rem;color:var(--violet2);text-decoration:none;cursor:none;letter-spacing:1px;white-space:nowrap;}
+
+/* CATEGORY PILLS */
+.cat-row{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:3rem;}
+.cat-pill{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:0.5rem 1.2rem;font-size:0.78rem;color:var(--muted);cursor:none;transition:all .2s;letter-spacing:.5px;}
+.cat-pill:hover,.cat-pill.active{background:var(--violetFaint);border-color:var(--violet2);color:var(--text);}
+.cat-pill.special{background:var(--goldFaint);border-color:rgba(240,192,96,0.3);color:var(--gold);}
+.cat-pill.special:hover,.cat-pill.special.active{background:rgba(240,192,96,0.15);border-color:var(--gold);}
+
+/* PRODUCT GRID */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.5rem;}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all .35s;cursor:none;position:relative;group:true;}
+.pcard:hover{transform:translateY(-8px);border-color:var(--border2);box-shadow:0 30px 60px rgba(0,0,0,0.5);}
+.pcard.is-legendary{border-color:rgba(240,192,96,0.3);}
+.pcard.is-legendary:hover{box-shadow:0 30px 60px rgba(240,192,96,0.15);}
+.pcard-visual{height:210px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.pcard-visual .illo{font-size:5.5rem;z-index:2;position:relative;transition:transform .3s;}
+.pcard:hover .illo{transform:scale(1.12) rotate(-3deg);}
+.pcard-visual .glow{position:absolute;width:160px;height:160px;border-radius:50%;filter:blur(50px);opacity:0.4;transition:opacity .3s;}
+.pcard:hover .glow{opacity:0.65;}
+.pcard-badge{position:absolute;top:14px;left:14px;z-index:3;padding:0.2rem 0.7rem;border-radius:999px;font-size:0.65rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;}
+.badge-legend{background:rgba(240,192,96,0.15);color:var(--gold);border:1px solid rgba(240,192,96,0.3);}
+.badge-new{background:rgba(52,211,153,0.12);color:var(--green);border:1px solid rgba(52,211,153,0.3);}
+.badge-hot{background:rgba(244,63,94,0.12);color:var(--rose);border:1px solid rgba(244,63,94,0.3);}
+.badge-sale{background:rgba(34,211,238,0.12);color:var(--cyan);border:1px solid rgba(34,211,238,0.3);}
+.badge-rare{background:rgba(139,92,246,0.15);color:var(--violet2);border:1px solid rgba(139,92,246,0.3);}
+.wishlist-btn{position:absolute;top:14px;right:14px;z-index:3;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:none;font-size:14px;transition:all .2s;}
+.wishlist-btn:hover,.wishlist-btn.active{background:var(--roseFaint);border-color:var(--rose);}
+.pcard-body{padding:1.25rem 1.25rem 1rem;}
+.pcard-cat{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--violet2);margin-bottom:0.4rem;}
+.pcard-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:0.4rem;line-height:1.25;}
+.pcard-stars{display:flex;align-items:center;gap:0.3rem;margin-bottom:0.5rem;}
+.star-filled{color:var(--gold);font-size:11px;}
+.star-empty{color:var(--faint);font-size:11px;}
+.review-num{font-size:0.7rem;color:var(--muted);}
+.pcard-desc{font-size:0.78rem;color:var(--muted);line-height:1.6;margin-bottom:1.1rem;}
+.pcard-foot{display:flex;align-items:center;justify-content:space-between;}
+.price-wrap{display:flex;align-items:baseline;gap:0.5rem;}
+.price-old{font-size:0.78rem;color:var(--faint);text-decoration:line-through;}
+.price-main{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--gold);}
+.add-btn{background:var(--violetFaint);border:1px solid rgba(139,92,246,0.3);border-radius:999px;padding:0.42rem 1rem;color:var(--violet2);font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.75rem;cursor:none;transition:all .22s;white-space:nowrap;}
+.add-btn:hover{background:var(--violet);border-color:var(--violet);color:#fff;}
+.add-btn.added{background:var(--green);border-color:var(--green);color:#012;animation:pop .3s ease;}
+@keyframes pop{0%{transform:scale(1);}50%{transform:scale(1.15);}100%{transform:scale(1);}}
+
+/* FEATURED BANNER */
+.feat-banner{margin:0 2.5rem 2rem;background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(240,192,96,0.08));border:1px solid rgba(139,92,246,0.2);border-radius:24px;padding:3rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;}
+.feat-banner h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-bottom:0.6rem;}
+.feat-banner p{color:var(--muted);max-width:440px;font-size:0.9rem;}
+.feat-cta{margin-top:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;}
+.feat-illo{font-size:6rem;filter:drop-shadow(0 0 30px rgba(240,192,96,0.4));animation:floatItem 4s ease-in-out infinite;}
+@keyframes floatItem{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+/* CART DRAWER */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:200;display:none;backdrop-filter:blur(8px);}
+.cart-overlay.open{display:block;}
+.cart-drawer{position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);background:var(--bg2);border-left:1px solid var(--border2);z-index:201;display:flex;flex-direction:column;transform:translateX(110%);transition:transform .4s cubic-bezier(.22,1,.36,1);}
+.cart-drawer.open{transform:translateX(0);}
+.drawer-head{padding:1.5rem 1.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.drawer-head h3{font-family:'Playfair Display',serif;font-size:1.3rem;}
+.close-btn{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:50%;width:34px;height:34px;color:var(--muted);cursor:none;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.close-btn:hover{background:var(--roseFaint);color:var(--rose);border-color:var(--rose);}
+.drawer-body{flex:1;overflow-y:auto;padding:1.25rem 1.75rem;}
+.drawer-body::-webkit-scrollbar{width:3px;}
+.drawer-body::-webkit-scrollbar-track{background:transparent;}
+.drawer-body::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.empty-cart{text-align:center;padding:3rem 0;color:var(--muted);}
+.empty-icon{font-size:3rem;margin-bottom:0.75rem;}
+.ci{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border);}
+.ci-icon{font-size:2rem;width:52px;text-align:center;}
+.ci-info{flex:1;}
+.ci-name{font-size:0.85rem;font-weight:500;margin-bottom:0.2rem;}
+.ci-price{font-size:0.85rem;color:var(--gold);}
+.ci-qty{display:flex;align-items:center;gap:0.5rem;margin-top:0.4rem;}
+.qty-btn{background:var(--card2);border:1px solid var(--border);border-radius:4px;width:22px;height:22px;color:var(--text);font-size:0.85rem;cursor:none;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.qty-btn:hover{border-color:var(--violet2);color:var(--violet2);}
+.qty-num{font-size:0.8rem;min-width:16px;text-align:center;}
+.ci-remove{background:none;border:none;color:var(--faint);cursor:none;font-size:0.75rem;transition:color .2s;}
+.ci-remove:hover{color:var(--rose);}
+.drawer-foot{padding:1.5rem 1.75rem;border-top:1px solid var(--border);}
+.subtotal-row{display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);margin-bottom:0.5rem;}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.5rem;}
+.total-label{font-size:1rem;font-weight:600;}
+.total-price{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold);}
+.checkout-btn{width:100%;background:linear-gradient(135deg,var(--gold2),var(--gold));border:none;border-radius:14px;padding:1rem;color:#1a0a00;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;cursor:none;transition:all .3s;letter-spacing:.5px;}
+.checkout-btn:hover{transform:translateY(-1px);box-shadow:0 12px 35px rgba(240,160,48,0.35);}
+
+/* TOAST */
+.toast-wrap{position:fixed;bottom:2.5rem;right:2.5rem;z-index:500;display:flex;flex-direction:column;gap:0.75rem;align-items:flex-end;pointer-events:none;}
+.toast{background:var(--card2);border:1px solid var(--border2);border-radius:14px;padding:0.9rem 1.25rem;font-size:0.82rem;color:var(--text);transform:translateX(120%);transition:transform .4s cubic-bezier(.22,1,.36,1);max-width:320px;display:flex;align-items:center;gap:0.75rem;}
+.toast.show{transform:translateX(0);}
+.toast-icon{width:32px;height:32px;border-radius:8px;background:var(--violetFaint);border:1px solid rgba(139,92,246,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;}
+
+/* WISHLIST DRAWER */
+.wish-drawer{position:fixed;left:0;top:0;bottom:0;width:min(400px,100vw);background:var(--bg2);border-right:1px solid var(--border2);z-index:201;display:flex;flex-direction:column;transform:translateX(-110%);transition:transform .4s cubic-bezier(.22,1,.36,1);}
+.wish-drawer.open{transform:translateX(0);}
+
+/* FOOTER */
+.footer{padding:3rem 2.5rem;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;background:linear-gradient(120deg,var(--gold),var(--violet2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.5rem;}
+.footer-sub{font-size:0.78rem;color:var(--muted);line-height:1.6;}
+.footer-col h4{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--faint);margin-bottom:1rem;}
+.footer-col a{display:block;font-size:0.82rem;color:var(--muted);text-decoration:none;margin-bottom:0.5rem;cursor:none;transition:color .2s;}
+.footer-col a:hover{color:var(--text);}
+.footer-bottom{padding:1.5rem 2.5rem;border-top:1px solid var(--border);text-align:center;font-size:0.75rem;color:var(--faint);}
+</style>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav class="nav">
+  <div class="logo-wrap">
+    <div>
+      <div class="logo">LUMINA</div>
+      <div class="logo-tag">Beyond Reality Store</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a onclick="filterCat('all',this)">Explore</a>
+    <a onclick="filterCat('fantasy',this)">Fantasy</a>
+    <a onclick="filterCat('tech',this)">Future Tech</a>
+    <a onclick="filterCat('luxury',this)">Luxury</a>
+    <a onclick="openWishlist()">Wishlist <span id="wish-count" style="color:var(--rose);"></span></a>
+  </div>
+  <div class="nav-right">
+    <div class="search-wrap">
+      <span class="search-ico">⌕</span>
+      <input type="text" placeholder="Search the impossible…" oninput="doSearch(this.value)">
+    </div>
+    <button class="cart-pill" onclick="openCart()">
+      <span>Cart</span>
+      <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="hero-kicker">✦ &nbsp; The world's most extraordinary marketplace &nbsp; ✦</div>
+  <h1>Shop What<br>Shouldn't <em>Exist</em></h1>
+  <p>Unicorn supercars, time-travel watches, pet dragons — curated from every dimension, delivered to your door in 24 hours or less.</p>
+  <div class="hero-btns">
+    <button class="btn-gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Start Exploring</button>
+    <button class="btn-ghost" onclick="filterCat('fantasy')">Fantasy Catalog →</button>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<div class="trust">
+  <div class="trust-item"><div class="trust-icon gold">✦</div><div><div class="trust-text-main">4.97 / 5 Stars</div><div class="trust-text-sub">3.2M verified reviews</div></div></div>
+  <div class="trust-item"><div class="trust-icon violet">⚡</div><div><div class="trust-text-main">Instant Teleport Delivery</div><div class="trust-text-sub">Most items in 24hrs</div></div></div>
+  <div class="trust-item"><div class="trust-icon cyan">🛡</div><div><div class="trust-text-main">Dimensional Warranty</div><div class="trust-text-sub">Covers all realities</div></div></div>
+  <div class="trust-item"><div class="trust-icon green">♻</div><div><div class="trust-text-main">Free Returns</div><div class="trust-text-sub">60-day portal window</div></div></div>
+  <div class="trust-item"><div class="trust-icon gold">🌌</div><div><div class="trust-text-main">Galaxy-Wide Shipping</div><div class="trust-text-sub">We go everywhere</div></div></div>
+</div>
+
+<section class="sec" id="shop">
+  <div class="sec-head">
+    <div><div class="sec-title">The Collection</div><div class="sec-sub">Handpicked from across 12 dimensions</div></div>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <select id="sort-select" onchange="doSort(this.value)" style="background:var(--card);border:1px solid var(--border2);border-radius:8px;color:var(--muted);padding:0.4rem 0.8rem;font-family:'DM Sans',sans-serif;font-size:0.78rem;cursor:none;outline:none;">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="rating">Highest Rated</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cat-row" id="cat-row">
+    <div class="cat-pill special active" onclick="filterCat('all',this)">✦ All Items</div>
+    <div class="cat-pill" onclick="filterCat('fantasy',this)">🦄 Fantasy</div>
+    <div class="cat-pill" onclick="filterCat('tech',this)">⚡ Future Tech</div>
+    <div class="cat-pill" onclick="filterCat('transport',this)">🚀 Transport</div>
+    <div class="cat-pill" onclick="filterCat('magic',this)">✨ Magic</div>
+    <div class="cat-pill" onclick="filterCat('creature',this)">🐉 Creatures</div>
+    <div class="cat-pill" onclick="filterCat('luxury',this)">💎 Luxury</div>
+    <div class="cat-pill" onclick="filterCat('space',this)">🌌 Space</div>
+  </div>
+
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<div class="feat-banner">
+  <div>
+    <div style="font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--violet2);margin-bottom:0.75rem;">✦ Limited offer</div>
+    <h2>LUMINA Infinity Pass</h2>
+    <p>Unlimited same-dimension shipping, first access to legendary drops, your own dragon egg concierge, and a 10% discount on all fantasy items. Cancel anytime.</p>
+    <div class="feat-cta">
+      <button class="btn-gold">Get Pass — €9.99/mo</button>
+      <button class="btn-ghost" style="padding:0.7rem 1.8rem;font-size:0.88rem;">Learn More</button>
+    </div>
+  </div>
+  <div class="feat-illo">🌌</div>
+</div>
+
+<footer class="footer">
+  <div>
+    <div class="footer-logo">LUMINA</div>
+    <div class="footer-sub">Shopping beyond the limits of reality since 2024. Serving 47 known dimensions.</div>
+  </div>
+  <div class="footer-col"><h4>Shop</h4><a>Fantasy Items</a><a>Future Tech</a><a>Luxury</a><a>Creatures</a><a>Magic</a></div>
+  <div class="footer-col"><h4>Support</h4><a>Dimensional FAQ</a><a>Track Your Portal</a><a>Dragon Care Guide</a><a>Returns</a></div>
+  <div class="footer-col"><h4>Company</h4><a>About LUMINA</a><a>Reality Blog</a><a>Investor Portal</a><a>Careers</a></div>
+</footer>
+<div class="footer-bottom">© 2026 LUMINA Beyond Reality Store · Serving 3.2M interdimensional customers · All items are definitely real*</div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="close-btn" onclick="closeCart()">✕</button></div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div class="drawer-foot" id="cart-foot" style="display:none;">
+    <div class="subtotal-row"><span>Subtotal</span><span id="subtotal-val"></span></div>
+    <div class="subtotal-row"><span>Dimensional shipping</span><span style="color:var(--green);">FREE</span></div>
+    <div class="total-row"><span class="total-label">Total</span><span class="total-price" id="total-val"></span></div>
+    <button class="checkout-btn">Secure Checkout ✦</button>
+  </div>
+</div>
+
+<!-- WISHLIST DRAWER -->
+<div class="cart-overlay" id="wish-overlay" onclick="closeWishlist()"></div>
+<div class="wish-drawer" id="wish-drawer">
+  <div class="drawer-head"><h3>Your Wishlist</h3><button class="close-btn" onclick="closeWishlist()">✕</button></div>
+  <div class="drawer-body" id="wish-body"></div>
+</div>
+
+<!-- TOAST STACK -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script>
+const products=[
+  {id:1,name:"Unicorn Hypercar",cat:"fantasy",badge:"legend",emoji:"🦄",glowColor:"#e879f9",desc:"0–300 km/h in 0.8s. Rainbow fuel. Self-healing pearlescent body. Horn honks in 7 melodies.",price:349999,old:499000,stars:5,reviews:2841},
+  {id:2,name:"Quantum Hoverboard",cat:"tech",badge:"new",emoji:"🛹",glowColor:"#38bdf8",desc:"Levitates up to 50m. Zero-point energy engine. Autopilot mode. Waterproof. 16hr flight.",price:5499,old:null,stars:4.9,reviews:1103},
+  {id:3,name:"Live Dragon Egg",cat:"creature",badge:"rare",emoji:"🥚",glowColor:"#fb923c",desc:"100% genuine fire dragon embryo. Hatches in 28 days. Comes with Level 1 trainer certificate.",price:99999,old:null,stars:4.8,reviews:209},
+  {id:4,name:"Personal Teleporter",cat:"transport",badge:"legend",emoji:"🚪",glowColor:"#a78bfa",desc:"Instant travel to any GPS coordinate. 99.97% accuracy. TSA pre-approved (most dimensions).",price:1499000,old:null,stars:4.9,reviews:83},
+  {id:5,name:"Quantum Invisibility Coat",cat:"magic",badge:"hot",emoji:"🧥",glowColor:"#2dd4bf",desc:"Full light-bending invisibility. Quantum-woven nano-fabric. Works on cameras too.",price:39999,old:54999,stars:4.8,reviews:614},
+  {id:6,name:"Time Manipulation Watch",cat:"magic",badge:"rare",emoji:"⌚",glowColor:"#fbbf24",desc:"Pause or rewind up to 15 minutes of local time. Swiss movement. Sapphire crystal face.",price:1249999,old:null,stars:4.7,reviews:37},
+  {id:7,name:"Self-Flying Carpet",cat:"transport",badge:"sale",emoji:"🪄",glowColor:"#f87171",desc:"1200-year-old enchanted Persian silk. GPS autopilot. Heated. Max speed 250 km/h.",price:21999,old:38000,stars:4.9,reviews:440},
+  {id:8,name:"Mermaid Transformation Kit",cat:"fantasy",badge:"new",emoji:"🧜",glowColor:"#34d399",desc:"8-hour mermaid transformation. Includes tail, gills, underwater communicator & reversing elixir.",price:3299,old:null,stars:4.6,reviews:1289},
+  {id:9,name:"AI Humanoid Butler",cat:"tech",badge:"hot",emoji:"🤖",glowColor:"#60a5fa",desc:"Full AGI humanoid. Cooks, drives, codes, gives legal advice. Emotionally intelligent. Very polite.",price:59999,old:null,stars:5,reviews:3201},
+  {id:10,name:"Reality-Writing Quill",cat:"magic",badge:"legend",emoji:"🪶",glowColor:"#fb923c",desc:"Write something and it manifests in 24hrs. One wish per day. Ink forged from phoenix tears.",price:199999,old:null,stars:5,reviews:92},
+  {id:11,name:"Supernova Diamond Set",cat:"luxury",badge:"rare",emoji:"💎",glowColor:"#fcd34d",desc:"Diamonds forged inside a dying star. Each comes with a certificate of stellar origin. 47 carats total.",price:6200000,old:null,stars:5,reviews:18},
+  {id:12,name:"Rocket Superbike",cat:"transport",badge:"hot",emoji:"🚀",glowColor:"#c084fc",desc:"Top speed: 3,800 km/h. Orbital-grade titanium frame. Comes with flight training included.",price:89999,old:115000,stars:4.8,reviews:673},
+  {id:13,name:"Eternal Youth Elixir",cat:"magic",badge:"sale",emoji:"🧪",glowColor:"#86efac",desc:"Certified anti-aging formula. Stabilizes biological age at 25. Vegan. One bottle = 8 years.",price:1299,old:5999,stars:4.5,reviews:10482},
+  {id:14,name:"Dream Cinema Helmet",cat:"tech",badge:"new",emoji:"🎧",glowColor:"#5eead4",desc:"Record, edit, and stream your dreams in 16K. Star in your own blockbuster every night.",price:1499,old:null,stars:4.7,reviews:4103},
+  {id:15,name:"Baby Miniature Unicorn",cat:"creature",badge:"legend",emoji:"🦄",glowColor:"#f0abfc",desc:"Certified mini unicorn — 40cm tall. Toilet-trained, speaks 8 languages, loves cuddles.",price:899000,old:null,stars:5,reviews:61},
+  {id:16,name:"Quantum RTX Infinity PC",cat:"tech",badge:"hot",emoji:"💻",glowColor:"#818cf8",desc:"Infinite FPS. Renders games before you imagine them. Runs every OS simultaneously. RGB everything.",price:11999,old:17999,stars:5,reviews:7812},
+  {id:17,name:"Private Moon Base",cat:"space",badge:"legend",emoji:"🌙",glowColor:"#e2e8f0",desc:"2-bed lunar home with Earth view. SpaceX shuttle included. WiFi: 12 Gbps. Pet-friendly.",price:249000000,old:null,stars:5,reviews:4},
+  {id:18,name:"Phoenix Companion Bird",cat:"creature",badge:"rare",emoji:"🔥",glowColor:"#fbbf24",desc:"Immortal phoenix, bonded to you for life. Lights up cold rooms. Incredible singing voice. Low maintenance.",price:499999,old:null,stars:4.9,reviews:29},
+  {id:19,name:"Warp Speed Yacht",cat:"transport",badge:"new",emoji:"⛵",glowColor:"#38bdf8",desc:"Crosses the Atlantic in 3 minutes. 200-passenger capacity. Full spa, helipad & dimensional portal dock.",price:12500000,old:null,stars:4.8,reviews:12},
+  {id:20,name:"Black Hole Snow Globe",cat:"space",badge:"rare",emoji:"🌀",glowColor:"#818cf8",desc:"A genuine micro black hole, safely contained. Perfect desk ornament. Do not shake after midnight.",price:89999,old:null,stars:4.6,reviews:187},
+];
+
+let cart={};
+let wishlist=new Set();
+let activeFilter='all';
+let activeSort='default';
+let searchQ='';
+
+function starsHTML(s){let h='';for(let i=1;i<=5;i++)h+=`<span class="${i<=Math.floor(s)?'star-filled':'star-empty'}">★</span>`;return h;}
+function fmtPrice(n){return '€'+n.toLocaleString('de-DE');}
+function badgeClass(b){return{legend:'badge-legend',new:'badge-new',hot:'badge-hot',sale:'badge-sale',rare:'badge-rare'}[b]||'badge-new';}
+function badgeLabel(b){return{legend:'✦ Legendary',new:'★ New',hot:'🔥 Hot',sale:'💚 Sale',rare:'◈ Rare'}[b]||b;}
+
+function getFiltered(){
+  let list=[...products];
+  if(activeFilter!=='all')list=list.filter(p=>p.cat===activeFilter);
+  if(searchQ)list=list.filter(p=>p.name.toLowerCase().includes(searchQ)||p.desc.toLowerCase().includes(searchQ));
+  if(activeSort==='price-asc')list.sort((a,b)=>a.price-b.price);
+  else if(activeSort==='price-desc')list.sort((a,b)=>b.price-a.price);
+  else if(activeSort==='rating')list.sort((a,b)=>b.stars-a.stars);
+  else if(activeSort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
+  return list;
+}
+
+function renderGrid(){
+  const list=getFiltered();
+  const g=document.getElementById('pgrid');
+  if(!list.length){g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:4rem 0;color:var(--muted);"><div style="font-size:2.5rem;margin-bottom:1rem;">🔍</div><div>Nothing found in this dimension.<br>Try a different search or category.</div></div>';return;}
+  g.innerHTML=list.map(p=>{
+    const inWish=wishlist.has(p.id);
+    const inCart=cart[p.id]&&cart[p.id].qty>0;
+    return `<div class="pcard ${p.badge==='legend'?'is-legendary':''}" id="card-${p.id}">
+      <span class="pcard-badge ${badgeClass(p.badge)}">${badgeLabel(p.badge)}</span>
+      <button class="wishlist-btn ${inWish?'active':''}" onclick="toggleWish(${p.id},event)" id="wb-${p.id}">♡</button>
+      <div class="pcard-visual">
+        <div class="glow" style="background:radial-gradient(circle,${p.glowColor},transparent);"></div>
+        <div class="illo">${p.emoji}</div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">${p.cat.toUpperCase()}</div>
+        <div class="pcard-name">${p.name}</div>
+        <div class="pcard-stars">${starsHTML(p.stars)}<span class="review-num">(${p.reviews.toLocaleString()})</span></div>
+        <div class="pcard-desc">${p.desc}</div>
+        <div class="pcard-foot">
+          <div class="price-wrap">
+            ${p.old?`<span class="price-old">${fmtPrice(p.old)}</span>`:''}
+            <span class="price-main">${fmtPrice(p.price)}</span>
+          </div>
+          <button class="add-btn ${inCart?'added':''}" id="ab-${p.id}" onclick="addToCart(${p.id},event)">${inCart?'✓ Added':'Add to Cart'}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterCat(cat,el){
+  activeFilter=cat;
+  document.querySelectorAll('.cat-pill').forEach(c=>{c.classList.remove('active');});
+  if(el){el.classList.add('active');}
+  renderGrid();
+}
+function doSearch(q){searchQ=q.toLowerCase();renderGrid();}
+function doSort(v){activeSort=v;renderGrid();}
+
+function addToCart(id,e){
+  if(e)e.stopPropagation();
+  const p=products.find(x=>x.id===id);
+  if(!cart[id])cart[id]={...p,qty:0};
+  cart[id].qty++;
+  updateCartBadge();
+  renderGrid();
+  renderCartDrawer();
+  showToast(p.emoji,`${p.name} added to cart!`);
+}
+function removeFromCart(id){
+  delete cart[id];
+  updateCartBadge();
+  renderCartDrawer();
+  renderGrid();
+}
+function changeQty(id,delta){
+  if(!cart[id])return;
+  cart[id].qty+=delta;
+  if(cart[id].qty<=0)delete cart[id];
+  updateCartBadge();
+  renderCartDrawer();
+  renderGrid();
+}
+function updateCartBadge(){
+  const n=Object.values(cart).reduce((a,b)=>a+b.qty,0);
+  document.getElementById('cart-badge').textContent=n;
+}
+
+function renderCartDrawer(){
+  const items=Object.values(cart);
+  const body=document.getElementById('cart-body');
+  const foot=document.getElementById('cart-foot');
+  if(!items.length){body.innerHTML='<div class="empty-cart"><div class="empty-icon">🛒</div><div>Your cart is empty.</div><div style="font-size:0.78rem;margin-top:0.4rem;">Add something extraordinary!</div></div>';foot.style.display='none';return;}
+  body.innerHTML=items.map(p=>`
+    <div class="ci">
+      <div class="ci-icon">${p.emoji}</div>
+      <div class="ci-info">
+        <div class="ci-name">${p.name}</div>
+        <div class="ci-price">${fmtPrice(p.price * p.qty)}</div>
+        <div class="ci-qty">
+          <button class="qty-btn" onclick="changeQty(${p.id},-1)">−</button>
+          <span class="qty-num">${p.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${p.id},1)">+</button>
+          <button class="ci-remove" onclick="removeFromCart(${p.id})">Remove</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  const sub=items.reduce((a,b)=>a+b.price*b.qty,0);
+  document.getElementById('subtotal-val').textContent=fmtPrice(sub);
+  document.getElementById('total-val').textContent=fmtPrice(sub);
+  foot.style.display='block';
+}
+
+function toggleWish(id,e){
+  if(e)e.stopPropagation();
+  const p=products.find(x=>x.id===id);
+  if(wishlist.has(id)){wishlist.delete(id);showToast('♡','Removed from wishlist');}
+  else{wishlist.add(id);showToast(p.emoji,`${p.name} added to wishlist!`);}
+  const wc=wishlist.size;
+  document.getElementById('wish-count').textContent=wc?`(${wc})`:'';
+  renderGrid();
+  renderWishDrawer();
+}
+
+function renderWishDrawer(){
+  const body=document.getElementById('wish-body');
+  if(!wishlist.size){body.innerHTML='<div class="empty-cart"><div class="empty-icon">♡</div><div>Your wishlist is empty.</div></div>';return;}
+  const items=products.filter(p=>wishlist.has(p.id));
+  body.innerHTML=items.map(p=>`
+    <div class="ci">
+      <div class="ci-icon">${p.emoji}</div>
+      <div class="ci-info">
+        <div class="ci-name">${p.name}</div>
+        <div class="ci-price">${fmtPrice(p.price)}</div>
+        <div class="ci-qty" style="margin-top:0.4rem;">
+          <button class="add-btn" style="font-size:0.7rem;padding:0.3rem 0.7rem;" onclick="addToCart(${p.id},null)">Add to Cart</button>
+          <button class="ci-remove" style="margin-left:0.5rem;" onclick="toggleWish(${p.id},null)">Remove</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openCart(){document.getElementById('cart-overlay').classList.add('open');document.getElementById('cart-drawer').classList.add('open');renderCartDrawer();}
+function closeCart(){document.getElementById('cart-overlay').classList.remove('open');document.getElementById('cart-drawer').classList.remove('open');}
+function openWishlist(){document.getElementById('wish-overlay').classList.add('open');document.getElementById('wish-drawer').classList.add('open');renderWishDrawer();}
+function closeWishlist(){document.getElementById('wish-overlay').classList.remove('open');document.getElementById('wish-drawer').classList.remove('open');}
+
+let toastId=0;
+function showToast(icon,msg){
+  const wrap=document.getElementById('toast-wrap');
+  const id='t'+(++toastId);
+  const el=document.createElement('div');
+  el.className='toast';el.id=id;
+  el.innerHTML=`<div class="toast-icon" style="font-size:14px;">${icon}</div><span>${msg}</span>`;
+  wrap.appendChild(el);
+  requestAnimationFrame(()=>{requestAnimationFrame(()=>{el.classList.add('show');});});
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),400);},2800);
+}
+
+const cur=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';
+});
+document.addEventListener('mousedown',()=>{cur.style.width='8px';cur.style.height='8px';ring.style.width='50px';ring.style.height='50px';});
+document.addEventListener('mouseup',()=>{cur.style.width='14px';cur.style.height='14px';ring.style.width='38px';ring.style.height='38px';});
+
+renderGrid();
+</script>
